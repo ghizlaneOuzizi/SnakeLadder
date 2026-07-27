@@ -32,8 +32,8 @@ entity Players
     name : String(100);
     turnOrder : Integer;
     lastRoll : Integer;
-    @readonly
+    //@readonly
     position    : Integer default 1;      // current square (1–100)
-    @readonly
+    //@readonly
     TurnStatus  : TurnStatus default #Waiting;
 }

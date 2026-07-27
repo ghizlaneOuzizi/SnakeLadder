@@ -31,12 +31,27 @@ service OzsnakeLadderService
     @from: [ #Moving ]
     @to: #Finished
     action winGame();
+
+    @from: [ #Blocked ]
+    @to: $flow.previous
+    action skipTurn();
   }
 
   entity BoardSquares as projection on my.BoardSquares;
 }
 
-annotate OzsnakeLadderService with @requires :
-[
-    'authenticated-user'
-];
+//annotate OzsnakeLadderService with @requires :
+//[
+//    'authenticated-user'
+//];
+event BoardEvent {
+  playerID : UUID;
+  type     : String;  
+  ![from]  : Integer;  
+  ![to]    : Integer;
+}
+
+event GameWon {
+  playerID  : UUID;
+  sessionID : UUID;
+}

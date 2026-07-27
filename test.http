@@ -1,0 +1,32 @@
+### Get players
+GET http://localhost:4004/service/OzsnakeLadderService/Players
+
+### Create player
+POST http://localhost:4004/service/OzsnakeLadderService/Players
+Content-Type: application/json
+
+{
+  "name": "Ahmed",
+  "turnOrder": 1
+}
+
+### Start a turn
+POST http://localhost:4004/service/OzsnakeLadderService/Players(ID=11111111-1111-1111-1111-111111111111)/startTurn
+Content-Type: application/json
+
+{}
+### Roll the dice
+POST http://localhost:4004/service/OzsnakeLadderService/Players(ID=11111111-1111-1111-1111-111111111111)/rollDice
+Content-Type: application/json
+
+{}
+### Confirm the move
+POST http://localhost:4004/service/OzsnakeLadderService/Players(ID=11111111-1111-1111-1111-111111111111)/confirmMove
+Content-Type: application/json
+
+{}
+### Test the double-headed snake
+PATCH http://localhost:4004/service/OzsnakeLadderService/Players(ID=11111111-1111-1111-1111-111111111111)
+Content-Type: application/json
+
+{ "position": 88 }
