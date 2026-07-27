@@ -30,3 +30,40 @@ PATCH http://localhost:4004/service/OzsnakeLadderService/Players(ID=11111111-111
 Content-Type: application/json
 
 { "position": 88 }
+
+### Create a new session
+POST http://localhost:4004/service/OzsnakeLadderService/GameSessions
+Content-Type: application/json
+
+{
+  "name": "My First Multiplayer Game"
+}
+
+### Create a new record in the new session
+POST http://localhost:4004/service/OzsnakeLadderService/Players
+Content-Type: application/json
+
+{
+  "session_ID": "258f714a-cecd-4368-8432-2c336da57041",
+  "name": "Alice",
+  "turnOrder": 1
+}
+
+### Create a new record in the new session
+POST http://localhost:4004/service/OzsnakeLadderService/Players
+Content-Type: application/json
+
+{
+  "session_ID": "258f714a-cecd-4368-8432-2c336da57041",
+  "name": "Bob",
+  "turnOrder": 2
+}
+
+### Start the game
+POST http://localhost:4004/service/OzsnakeLadderService/GameSessions(258f714a-cecd-4368-8432-2c336da57041)/startGame
+Content-Type: application/json
+
+{}
+
+### Get
+GET http://localhost:4004/service/OzsnakeLadderService/Players?$filter=session_ID eq '258f714a-cecd-4368-8432-2c336da57041'

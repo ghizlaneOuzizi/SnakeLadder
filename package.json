@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "dependencies": {
     "@cap-js/hana": "^2",
-    "@sap/cds": "^9"
+    "@cap-js/mcp": "^1.2.0",
+    "@sap/cds": "^10.0.4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2.4"
+    "@cap-js/sqlite": "^3.0.2"
+  },
+  "cds": {
+    "mcp": { "per_action_tool": true }
   },
   "scripts": {
     "start": "cds-serve"
